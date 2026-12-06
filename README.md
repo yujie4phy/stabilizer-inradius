@@ -1,0 +1,59 @@
+# Theorem 2. The multiqubit stabilizer inradius
+
+For every `n ≥ 1`, the largest value of `Tr(A²)` over normalized `n`-qubit stabilizer witnesses is 2.
+At equality the eigenvalues are `(1+√3)/2`, `(1−√3)/2` and `2ⁿ−2` zeros. Definition 2 therefore gives `c₂,ₙ = 1/2`.
+
+Open [Theorem2.lean](StabilizerInradius/Theorem2.lean). The proof of the equality case calls
+`lemmaS1_moment_bounds` and `lemma2_eigenvalue_bounds` for the same maximizing witness. Their
+outputs enter the spectral comparison. The next declaration proves the attained maximum, and
+`theorem2_qubit_inradius` takes its reciprocal.
+
+## Contributors to this formalization
+
+- **Yujie Zhang** provided the manuscript proof and guided its translation into Lean.
+- **OpenAI Codex** (AI assistant) formalized the proof in Lean, annotated the correspondence with the manuscript, and ran the build and kernel checks.
+
+## Reading the proof
+
+The [two-page proof guide](docs/theorem-2-explained.pdf) traces the argument backwards from Theorem 2.
+To jump from a manuscript equation to its Lean declaration, download the [interactive reading guide](docs/theorem-2-backward.html) and open it in a browser.
+
+| Manuscript | Mathematical statement | Lean source |
+| --- | --- | --- |
+| Definition 2, Eq. (3) · `def:inradius`, `eq:cpn` | A witness has trace one and nonnegative expectation on each pure stabilizer state. The reciprocal of the largest squared norm defines c₂,ₙ. | [Definitions](StabilizerInradius/Definitions.lean) |
+| Eqs. (9), (10) · `eq:AF`, `eq:blocks` | The witness A_F attains purity 2. A block with positive trace is again a witness after normalization. A zero-trace block vanishes. | [Reference witness](StabilizerInradius/Witnesses/ReferenceWitness.lean) · [Witness membership and attainment](StabilizerInradius/Witnesses/Extrema.lean) · [Normalized blocks](StabilizerInradius/Witnesses/NormalizedBlocks.lean) |
+| Lemma 2 · `lem:eig` | Every eigenvalue of every witness belongs to [−y⋆, x⋆]. | [Lemma2EigenvalueBounds](StabilizerInradius/Lemma2EigenvalueBounds.lean) |
+| Eq. (S1) · `eq:paulisums` | Pauli orthogonality and twirling turn the coefficient sums into traces. | [Pauli basis](StabilizerInradius/Witnesses/PauliBasis.lean) |
+| Eqs. (S2a,b), (S3) · `eq:Alower`, `eq:Aupper`, `eq:topvec` | On the top eigenvector the one-outcome estimate is λmax(Aₐ±) ≥ (x+y)(1±θₐ)/2 − y. Lean uses the quadratic-form consequences and the resulting Hilbert–Schmidt bound. | [Hermitian forms](StabilizerInradius/Algebra/HermitianForms.lean) · [Projected eigenvectors](StabilizerInradius/LemmaS1/ProjectedEigenvectors.lean) |
+| Eq. (S4) · `eq:eigA` | The two inequalities comparing αₐ and θₐ for one Pauli are proved together in `eqS4_pauli_inequalities`. | [Pauli inequalities](StabilizerInradius/Lemma2/PauliInequalities.lean) |
+| Lemma S1, Eq. (S5) · `lem:moments`, `eq:moments` | Tr(A³) ≥ (γ²+1)/2 and Tr[(γA−A²)²] ≤ (γ²−1)[γ−(x−y)²]/2. | [LemmaS1MomentBounds](StabilizerInradius/LemmaS1MomentBounds.lean) |
+| Eq. (S6) · `eq:gapsums` | The three sums of rₐ, αₐwₐ and wₐ² used in (S5) are `Moment.eqS6_pauli_gap_sums`. | [Pauli gaps](StabilizerInradius/LemmaS1/PauliGaps.lean) |
+| Eq. (S7) · `eq:spec` | Collect the intermediate-eigenvalue terms on the left of the quartic bound. The equality case then forces y = y⋆ and each zᵢ = 0. | [Collected inequality](StabilizerInradius/Theorem2/QuarticMoment.lean) · [Equality](StabilizerInradius/Theorem2/Equality.lean) |
+| Theorem 2 · `th:qubit` | The spectrum of every maximizer, the attained maximum 2, and c₂,ₙ = 1/2. | [Theorem 2](StabilizerInradius/Theorem2.lean) |
+
+The references follow the supplied manuscript and its revised supplemental proof, which includes the displayed pair (S2a,b).
+The supplemental lemma counter starts at S1. In the code, `n+1` means one distinguished qubit and `n` additional qubits.
+The geometric purity corollary in the paper uses the separate inradius formula.
+
+## Checking the proof
+
+Use the Lean version in `lean-toolchain` and the mathlib revision in `lake-manifest.json`.
+From the directory containing `lakefile.toml`, run
+
+```sh
+lake exe cache get
+lake build
+lake env lean Check.lean
+```
+
+The last command prints the axioms of the main results and checks the maximum once more with all witness conditions spelled out.
+The printed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+For a separate kernel replay of the project's compiled modules, run `LEAN_NUM_THREADS=1 lake env leanchecker -v StabilizerInradius`.
+
+The first verified version is tagged `v0.1.0`. The [verification record](docs/theorem-2-build-audit.txt) identifies the exact proof archive used for that check by its SHA-256 digest. The archive is attached to the [v0.1.0 release](https://github.com/yujie4phy/stabilizer-inradius/releases/tag/v0.1.0).
+
+## Source attribution
+
+Some of the finite-dimensional matrix arguments in [HermitianForms.lean](StabilizerInradius/Algebra/HermitianForms.lean)
+were adapted from MatrixCore, MatrixTheory, PureState and BlockTrace in the cited upstream revision.
+Their proofs are included in this project. [OpenContext 5.14 source](https://github.com/Chaossssssssss/lean_magic_witness/tree/1c302e2e41b8a54ffc2d98ecd80dd164654a10d8/src) · [Apache 2.0 license](licenses/OpenContext-Apache-2.0.txt)
