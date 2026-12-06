@@ -3,23 +3,27 @@
 For every `n ≥ 1`, the largest value of `Tr(A²)` over normalized `n`-qubit stabilizer witnesses is 2.
 At equality the eigenvalues are `(1+√3)/2`, `(1−√3)/2` and `2ⁿ−2` zeros. Definition 2 therefore gives `c₂,ₙ = 1/2`.
 
+<a name="earlier-proof-and-opencontexts"></a>
+
+## The OpenContexts collaboration
+
+Yujie Zhang and Rafael Wagner worked together on the multiqubit stabilizer inradius problem through the OpenContexts research agent project. On 19 November 2026, both posted proofs of $c_{2,n}=1/2$ from that collaboration. [OpenContexts contribution 5.13](https://open-context.jan-bulling.com/contribution/5.13) · [OpenContexts contribution 5.14](https://open-context.jan-bulling.com/contribution/5.14)
+
+Their inductive proof uses Aronszajn’s inequality and was previously formalized in Lean 4. This repository formalizes the proof in their joint manuscript, which uses the third and fourth moments of a maximizing witness. [Lean formalization of the inductive proof](https://github.com/Chaossssssssss/lean_magic_witness/blob/1c302e2e41b8a54ffc2d98ecd80dd164654a10d8/README.md)
+
+A link to the research agent project page will be added here.
+
+## Contributors to this formalization
+
+- **Yujie Zhang** guided the translation of the joint manuscript proof into Lean.
+- **OpenAI Codex** (AI assistant) formalized the proof in Lean, annotated the correspondence with the manuscript, and ran the build and kernel checks.
+
+## Reading the proof
+
 Open [Theorem2.lean](StabilizerInradius/Theorem2.lean). The proof of the equality case calls
 `lemmaS1_moment_bounds` and `lemma2_eigenvalue_bounds` for the same maximizing witness. Their
 outputs enter the spectral comparison. The next declaration proves the attained maximum, and
 `theorem2_qubit_inradius` takes its reciprocal.
-
-## Earlier proof and OpenContexts
-
-On 19 November 2026, Rafael Wagner posted a different proof of the multiqubit inradius formula $c_{2,n}=1/2$. His argument uses induction on the number of qubits and Aronszajn’s inequality. It has also been formalized in Lean 4. [OpenContexts contribution 5.14](https://open-context.jan-bulling.com/contribution/5.14) · [Lean formalization of the earlier proof](https://github.com/Chaossssssssss/lean_magic_witness/blob/1c302e2e41b8a54ffc2d98ecd80dd164654a10d8/README.md)
-
-This repository formalizes the manuscript’s proof using the third and fourth moments of a maximizing witness. It is part of the research agent project at OpenContexts. A link to the project page will be added here.
-
-## Contributors to this formalization
-
-- **Yujie Zhang** provided the manuscript proof and guided its translation into Lean.
-- **OpenAI Codex** (AI assistant) formalized the proof in Lean, annotated the correspondence with the manuscript, and ran the build and kernel checks.
-
-## Reading the proof
 
 The [two-page proof guide](docs/theorem-2-explained.pdf) traces the argument backwards from Theorem 2.
 To jump from a manuscript equation to its Lean declaration, download the [interactive reading guide](docs/theorem-2-backward.html) and open it in a browser.
