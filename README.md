@@ -8,6 +8,12 @@ Open [Theorem2.lean](StabilizerInradius/Theorem2.lean). The proof of the equalit
 outputs enter the spectral comparison. The next declaration proves the attained maximum, and
 `theorem2_qubit_inradius` takes its reciprocal.
 
+## Earlier proof and OpenContexts
+
+On 19 November 2026, Rafael Wagner posted a different proof of the multiqubit inradius formula $c_{2,n}=1/2$. His argument uses induction on the number of qubits and Aronszajn’s inequality. It has also been formalized in Lean 4. [OpenContexts contribution 5.14](https://open-context.jan-bulling.com/contribution/5.14) · [Lean formalization of the earlier proof](https://github.com/Chaossssssssss/lean_magic_witness/blob/1c302e2e41b8a54ffc2d98ecd80dd164654a10d8/README.md)
+
+This repository formalizes the manuscript’s proof using the third and fourth moments of a maximizing witness. It is part of the research agent project at OpenContexts. A link to the project page will be added here.
+
 ## Contributors to this formalization
 
 - **Yujie Zhang** provided the manuscript proof and guided its translation into Lean.
