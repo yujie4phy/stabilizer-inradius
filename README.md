@@ -13,11 +13,6 @@ Their inductive proof uses Aronszajn’s inequality and was previously formalize
 
 A link to the research agent project page will be added here.
 
-## Contributors to this formalization
-
-- **Yujie Zhang** guided the translation of the joint manuscript proof into Lean.
-- **OpenAI Codex** (AI assistant) formalized the proof in Lean, annotated the correspondence with the manuscript, and ran the build and kernel checks.
-
 ## Reading the proof
 
 Open [Theorem2.lean](StabilizerInradius/Theorem2.lean). The proof of the equality case calls
