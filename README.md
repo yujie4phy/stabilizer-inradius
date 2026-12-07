@@ -1,7 +1,25 @@
 # Theorem 2. The multiqubit stabilizer inradius
 
-For every `n ≥ 1`, the largest value of `Tr(A²)` over normalized `n`-qubit stabilizer witnesses is 2.
-At equality the eigenvalues are `(1+√3)/2`, `(1−√3)/2` and `2ⁿ−2` zeros. Definition 2 therefore gives `c₂,ₙ = 1/2`.
+## Problem and main result
+
+**Problem.** For $n\ge 1$ qubits, what is the largest $t$ such that every density matrix $\rho$ with $\operatorname{Tr}(\rho^2)\le t$ is a convex mixture of pure stabilizer states?
+Let $\mathcal{W}_{2,n}$ be the set of Hermitian witnesses $A$ with $\operatorname{Tr}(A)=1$ and $\langle s|A|s\rangle\ge 0$ for every pure stabilizer state $|s\rangle$.
+
+**Theorem 2.** The maximum of $\operatorname{Tr}(A^2)$ over $\mathcal{W}_{2,n}$ is $2$. Its reciprocal is $c_{2,n}=1/2$, so the inradius formula gives the sharp purity threshold $t=1/(2^n-1/2)$.
+
+**Lemma 2 (eigenvalue bounds).** Every eigenvalue of every $A\in\mathcal{W}_{2,n}$ lies in the interval $\bigl[(1-\sqrt{3})/2,\,(1+\sqrt{3})/2\bigr]$.
+
+**Lemma S1 (moment bounds).** Let $A$ attain the maximum $\gamma=\operatorname{Tr}(A^2)$, with largest eigenvalue $x$ and smallest eigenvalue $-y$. Then
+
+$$
+\begin{aligned}
+\operatorname{Tr}(A^3) &\ge \frac{\gamma^2+1}{2},\\
+\operatorname{Tr}\bigl[(\gamma A-A^2)^2\bigr]
+&\le \frac{\gamma^2-1}{2}\bigl[\gamma-(x-y)^2\bigr].
+\end{aligned}
+$$
+
+An explicit witness gives $\gamma\ge 2$. Together, the lemmas force every maximizer to have one eigenvalue at each endpoint of the interval and $2^n-2$ zeros.
 
 <a name="earlier-proof-and-opencontexts"></a>
 
