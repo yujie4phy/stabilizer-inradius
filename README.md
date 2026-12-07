@@ -18,6 +18,12 @@ Tr[(γA − A²)²] ≤ (γ² − 1)[γ − (x − y)²]/2.
 
 An explicit witness gives γ ≥ 2. Together, the lemmas force every maximizer to have one eigenvalue at each endpoint of the interval and 2ⁿ − 2 zeros.
 
+## Motivation
+
+Zhenhuan Liu, Tobias Haug, Qi Ye, Zi-Wen Liu, and Ingo Roth posed the purity-threshold problem that motivated Theorem 2. [Conjecture 1 of *Triangle Criterion*](https://arxiv.org/html/2512.16777v2#Thmconjecture1) · [OpenContexts Problem 5](https://open-context.jan-bulling.com/problems/test-problem-hilbert-schmidt-inradius-of-the-multiqubit-stab)
+
+Our study of contextuality led us to the same inradius problem. We use Theorem 2 to determine exactly how much global depolarizing noise must be added to multiqubit stabilizer preparations before a single noncontextual model can reproduce their statistics for all stabilizer measurements. We will post our manuscript on contextuality here shortly.
+
 <a name="earlier-proof-and-opencontexts"></a>
 
 ## The OpenContexts collaboration
