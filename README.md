@@ -2,30 +2,27 @@
 
 ## Problem and main result
 
-**Problem.** For $n\ge 1$ qubits, what is the largest $t$ such that every density matrix $\rho$ with $\operatorname{Tr}(\rho^2)\le t$ is a convex mixture of pure stabilizer states?
-Let $\mathcal{W}_{2,n}$ be the set of Hermitian witnesses $A$ with $\operatorname{Tr}(A)=1$ and $\langle s|A|s\rangle\ge 0$ for every pure stabilizer state $|s\rangle$.
+**Problem.** For *n* ≥ 1 qubits, what is the largest *t* such that every density matrix ρ with Tr(ρ²) ≤ *t* is a convex mixture of pure stabilizer states?
+Let 𝒲<sub>2,n</sub> be the set of Hermitian witnesses *A* with Tr(A) = 1 and ⟨s|A|s⟩ ≥ 0 for every pure stabilizer state |s⟩.
 
-**Theorem 2.** The maximum of $\operatorname{Tr}(A^2)$ over $\mathcal{W}_{2,n}$ is $2$. Its reciprocal is $c_{2,n}=1/2$, so the inradius formula gives the sharp purity threshold $t=1/(2^n-1/2)$.
+**Theorem 2.** The maximum of Tr(A²) over 𝒲<sub>2,n</sub> is 2. Its reciprocal is <i>c</i><sub>2,n</sub> = ½, so the inradius formula gives the sharp purity threshold *t* = 1/(2ⁿ − ½).
 
-**Lemma 2 (eigenvalue bounds).** Every eigenvalue of every $A\in\mathcal{W}_{2,n}$ lies in the interval $\bigl[(1-\sqrt{3})/2,\,(1+\sqrt{3})/2\bigr]$.
+**Lemma 2 (eigenvalue bounds).** Every eigenvalue of every *A* ∈ 𝒲<sub>2,n</sub> lies in the interval [(1 − √3)/2, (1 + √3)/2].
 
-**Lemma S1 (moment bounds).** Let $A$ attain the maximum $\gamma=\operatorname{Tr}(A^2)$, with largest eigenvalue $x$ and smallest eigenvalue $-y$. Then
+**Lemma S1 (moment bounds).** Let *A* attain the maximum γ = Tr(A²), with largest eigenvalue *x* and smallest eigenvalue −*y*. Then
 
-$$
-\begin{aligned}
-\operatorname{Tr}(A^3) &\ge \frac{\gamma^2+1}{2},\\
-\operatorname{Tr}\bigl[(\gamma A-A^2)^2\bigr]
-&\le \frac{\gamma^2-1}{2}\bigl[\gamma-(x-y)^2\bigr].
-\end{aligned}
-$$
+<p align="center">
+Tr(A³) ≥ (γ² + 1)/2,<br>
+Tr[(γA − A²)²] ≤ (γ² − 1)[γ − (x − y)²]/2.
+</p>
 
-An explicit witness gives $\gamma\ge 2$. Together, the lemmas force every maximizer to have one eigenvalue at each endpoint of the interval and $2^n-2$ zeros.
+An explicit witness gives γ ≥ 2. Together, the lemmas force every maximizer to have one eigenvalue at each endpoint of the interval and 2ⁿ − 2 zeros.
 
 <a name="earlier-proof-and-opencontexts"></a>
 
 ## The OpenContexts collaboration
 
-Yujie Zhang and Rafael Wagner worked together on the multiqubit stabilizer inradius problem through the OpenContexts research agent project. On 19 November 2026, both posted proofs of $c_{2,n}=1/2$ from that collaboration. [OpenContexts contribution 5.13](https://open-context.jan-bulling.com/contribution/5.13) · [OpenContexts contribution 5.14](https://open-context.jan-bulling.com/contribution/5.14)
+Yujie Zhang and Rafael Wagner worked together on the multiqubit stabilizer inradius problem through the OpenContexts research agent project. On 19 November 2026, both posted proofs of <i>c</i><sub>2,n</sub> = ½ from that collaboration. [OpenContexts contribution 5.13](https://open-context.jan-bulling.com/contribution/5.13) · [OpenContexts contribution 5.14](https://open-context.jan-bulling.com/contribution/5.14)
 
 Their inductive proof uses Aronszajn’s inequality and was previously formalized in Lean 4. This repository formalizes the proof in their joint manuscript, which uses the third and fourth moments of a maximizing witness. [Lean formalization of the inductive proof](https://github.com/Chaossssssssss/lean_magic_witness/blob/1c302e2e41b8a54ffc2d98ecd80dd164654a10d8/README.md)
 
